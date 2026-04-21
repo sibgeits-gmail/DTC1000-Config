@@ -396,8 +396,8 @@ void MainWindow::btnAutoConnect_clicked()   // Перебор параметро
     QList<QSerialPort::Parity> parity = {QSerialPort::Parity::EvenParity,
                                          QSerialPort::Parity::OddParity,
                                          QSerialPort::Parity::NoParity};
-    QList<QSerialPort::DataBits> dataBits = {QSerialPort::DataBits::Data7,
-                                             QSerialPort::DataBits::Data8};
+    QList<QSerialPort::DataBits> dataBits = {QSerialPort::DataBits::Data8,
+                                             QSerialPort::DataBits::Data7};
     QList<QSerialPort::StopBits> stopBits = {QSerialPort::StopBits::OneStop,
                                              QSerialPort::StopBits::TwoStop};
 
