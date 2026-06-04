@@ -19,6 +19,7 @@ dtc1000::dtc1000(QObject *parent)
 }
 
 
+
 void dtc1000::setModbusEnabled()
 {
     if (!m_modbus) return;
@@ -30,8 +31,8 @@ void dtc1000::setModbusEnabled()
     }
 
     QModbusDataUnit req(QModbusDataUnit::HoldingRegisters, 0x1000, 1);
-    m_modbus_reply = m_modbus->sendReadRequest(req, slaveID);
-    if (!m_modbus_reply) return;
+    m_modbus_reply = m_modbus->sendReadRequest(req, slaveID);   // При подключении пытаемся обратиться к регистру
+    if (!m_modbus_reply) return;   /// Зачем эта строчка?
     QEventLoop loop;
     connect(m_modbus_reply, &QModbusReply::finished, &loop, &QEventLoop::quit);
     QTimer::singleShot(100, &loop, &QEventLoop::quit);
@@ -110,7 +111,7 @@ void dtc1000::setSerialDisabled()
     }
 }
 
-void dtc1000::requestUpdate()   // Выбираем какие регистры хотим прочитать по Serial ///убрать хардкод
+void dtc1000::requestUpdate()   // Выбираем какие регистры хотим прочитать по Serial
 {
     if (m_modbus_reply == nullptr) {
         m_requestQueue.clear();
@@ -158,6 +159,12 @@ void dtc1000::replyCaptured()
             int val = static_cast<int16_t>(unit.value(i)); // Получаем 16-битное значение
             emit dataReceived(addr, val);
         }
+    }
+    else{
+        qDebug() << "Ошибка чтения регистра: " << m_modbus_reply->errorString();
+        setModbusDisabled();
+        emit infoMessage("❌ Соединение разорвано: Устройство не отвечает");
+        return;
     }
     m_modbus_reply->deleteLater();
     m_modbus_reply = nullptr;
@@ -264,7 +271,7 @@ void dtc1000::setSerialConnectionOptions(const QString &portName,
     m_modbus->setConnectionParameter(QModbusDevice::SerialDataBitsParameter, dataBits);
     m_modbus->setConnectionParameter(QModbusDevice::SerialStopBitsParameter, stopBits);
 
-    m_modbus->setTimeout(2000);
+    m_modbus->setTimeout(1000);
     m_modbus->setNumberOfRetries(2);
 }
 
