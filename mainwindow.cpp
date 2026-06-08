@@ -218,34 +218,63 @@ void MainWindow::updateRegisters()
 
 void MainWindow::updateTable(const QString &addr, int val)  //   Обновить таблицу при получении данных от устройства
 {
-    tableReg->blockSignals(true);   // Отключим сигналы таблиц, чтобы изменение значений в ячейках не вызвало отправку данных
+    tableReg->blockSignals(true);   // Отключим сигналы таблиц
     int col = 2;
     bool done = false;
 
     auto isEditing = [](QTableWidget* table, int row, int col){ // Проверка - редактируется ли ячейка пользователем
         return table->viewport()->focusWidget() != nullptr &&
-                                table->currentRow() == row &&
-                                table->currentColumn() == col;
+               table->currentRow() == row &&
+               table->currentColumn() == col;
     };
 
-    for (int i = 0; i < m_dtc->registers.size(); i++){  // Сначал проверить, есть ли регистр с выводом бита
+    auto animate = [this](QTableWidgetItem *item) {
+        if (!item) return; // Защита от падения
+        item->setBackground(QColor(46, 204, 113, 100));
+        QTimer::singleShot(300, this, [this, item]() {
+            // Проверяем, существует ли еще эта строка в таблице и жив ли item
+            if (item && tableReg->row(item) != -1) {
+                tableReg->blockSignals(true);
+                item->setBackground(Qt::transparent);
+                tableReg->blockSignals(false);
+            }
+        });
+    };
+
+    // Вспомогательная лямбда для безопасного изменения текста БЕЗ пересоздания ячейки
+    auto setCellTextSafe = [&](int row, const QString &newText) {
+        if (isEditing(tableReg, row, col)) return;
+
+        QTableWidgetItem *item = tableReg->item(row, col);
+        if (!item) {    // Если ячейки еще нет в таблице (например, первый запуск), создаем её ОДИН раз
+            item = new QTableWidgetItem(newText);
+            tableReg->setItem(row, col, item);
+            animate(item);
+        } else {
+            item->setText(newText);
+            animate(item);
+        }
+    };
+
+    for (int i = 0; i < m_dtc->registers.size(); i++){  // Сначала проверить, есть ли регистр с выводом бита
         if (m_dtc->registers[i].contains(addr) && m_dtc->registers[i].contains("bit")){
-            uint8_t bit = m_dtc->registers[i].right(1).toUInt();    // Номер бита, который нужно вывести прописан справа (102A bit5)
+            uint8_t bit = m_dtc->registers[i].right(1).toUInt();    // Номер бита
             int row = i;
-            if (!isEditing(tableReg, row, col))
-                tableReg->setItem(row, col, new QTableWidgetItem(QString::number((val >> bit) & 1)));
+            setCellTextSafe(row, QString::number((val >> bit) & 1));
             done = true;
         }
     }
 
-    if (done) return;
+    if (!done) {
+        int row = m_dtc->registers.indexOf(addr);
+        if (row != -1) { // Защита от случая, если адрес не найден в списке
+            setCellTextSafe(row, QString::number(val));
+        }
+    }
 
-    int row = m_dtc->registers.indexOf(addr);
-    if (!isEditing(tableReg, row, col))
-        tableReg->setItem(row, col, new QTableWidgetItem(QString::number(val)));
-
-    tableReg->blockSignals(false);
+    tableReg->blockSignals(false); // Гарантированно включаем сигналы обратно
 }
+
 
 void MainWindow::cellChanged(int row, int column) // Записать в регистр после ручного ввода в таблицу
 {
@@ -335,7 +364,12 @@ void MainWindow::addRow()
 
         if (addr.isEmpty()) return; // Не добавляем пустые строки
 
-        int row = tableReg->rowCount();
+        int row;
+        if (tableReg->currentRow() != -1)
+            row = tableReg->currentRow();
+        else
+            row = tableReg->rowCount();
+
         tableReg->insertRow(row);
         tableReg->setItem(row, 0, new QTableWidgetItem(addr));
         tableReg->setItem(row, 1, new QTableWidgetItem(name));
@@ -346,8 +380,10 @@ void MainWindow::addRow()
 
 void MainWindow::delRow()
 {
+    tableReg->blockSignals(true);
     int currentRow = tableReg->currentRow();
     int lastRow = tableReg->rowCount() - 1;
+
     if (currentRow != -1) { // Проверка, что строка действительно выбрана
         tableReg->removeRow(currentRow);
     }
@@ -355,6 +391,7 @@ void MainWindow::delRow()
         tableReg->removeRow(lastRow);
     }
     updateRegisters();
+    tableReg->blockSignals(false);
 }
 
 void MainWindow::btnConnect_clicked()
