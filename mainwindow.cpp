@@ -228,7 +228,7 @@ void MainWindow::updateTable(const QString &addr, int val)  //   Обновит�
                table->currentColumn() == col;
     };
 
-    auto animate = [this](QTableWidgetItem *item) {
+    auto animate = [&](QTableWidgetItem *item) {
         if (!item) return; // Защита от падения
         item->setBackground(QColor(46, 204, 113, 100));
         QTimer::singleShot(300, this, [this, item]() {
