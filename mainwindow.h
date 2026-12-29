@@ -58,6 +58,7 @@ private:
     QComboBox* boxParity;
 
     QComboBox* boxSelector;
+    QComboBox* boxTcpFormat;
 
     QLineEdit* editIP;
     QLineEdit* editPort;

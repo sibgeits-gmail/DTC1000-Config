@@ -3,6 +3,7 @@
 
 #include <QDialog>
 #include <QLineEdit>
+#include <QCheckBox>
 #include <QFormLayout>
 #include <QDialogButtonBox>
 
@@ -20,6 +21,8 @@ public:
 
         layout->addRow("Адрес (Hex):", addrEdit);
         layout->addRow("Название:", nameEdit);
+        readOnlyEdit = new QCheckBox("Только чтение", this);
+        layout->addRow(readOnlyEdit);
 
         auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
         layout->addWidget(buttons);
@@ -31,7 +34,10 @@ public:
     QString getAddress() const { return addrEdit->text(); }
     QString getName() const { return nameEdit->text(); }
 
+    bool isReadOnly() const { return readOnlyEdit->isChecked(); }
+
 private:
+    QCheckBox *readOnlyEdit;
     QLineEdit *addrEdit;
     QLineEdit *nameEdit;
 };

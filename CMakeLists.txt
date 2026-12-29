@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.19)
 project(DTC1000 LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Network)
 find_package(Qt6 REQUIRED COMPONENTS SerialBus)
 find_package(Qt6 REQUIRED COMPONENTS SerialPort)
 find_package(Qt6 REQUIRED COMPONENTS Core)
@@ -16,6 +16,8 @@ qt_add_executable(DTC1000
     dtc1000.h
     dtc1000.cpp
     addregdialog.h
+    rawtcpdialog.h
+    rawtcpdialog.cpp
 
 )
 
@@ -23,6 +25,7 @@ target_link_libraries(DTC1000
     PRIVATE
         Qt::Core
         Qt::Widgets
+        Qt6::Network
         Qt6::SerialBus
         Qt6::SerialPort
 )

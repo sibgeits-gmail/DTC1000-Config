@@ -2,106 +2,127 @@
     {
         "address": "1000",
         "data": "",
-        "name": "Изм. значение (PV)"
+        "name": "Изм. значение (PV)",
+        "readOnly": true
     },
     {
         "address": "1001",
         "data": "",
-        "name": "Уставка (SV)"
+        "name": "Уставка (SV)",
+        "readOnly": false
     },
     {
         "address": "1002",
         "data": "",
-        "name": "Верхний предел"
+        "name": "Верхний предел",
+        "readOnly": false
     },
     {
         "address": "1003",
         "data": "",
-        "name": "Нижний предел"
+        "name": "Нижний предел",
+        "readOnly": false
     },
     {
         "address": "1004",
         "data": "",
-        "name": "Тип датчика"
+        "name": "Тип датчика",
+        "readOnly": false
     },
     {
         "address": "1005",
         "data": "",
-        "name": "Метод рег."
+        "name": "Метод рег.",
+        "readOnly": false
     },
     {
         "address": "1006",
         "data": "",
-        "name": "Метод упр. вых. 1"
+        "name": "Метод упр. вых. 1",
+        "readOnly": false
     },
     {
         "address": "100F",
         "data": "",
-        "name": "Зона нечувствительности"
+        "name": "Зона нечувствительности",
+        "readOnly": false
     },
     {
         "address": "1010",
         "data": "",
-        "name": "Гистерезис выхода 1"
+        "name": "Гистерезис выхода 1",
+        "readOnly": false
     },
     {
         "address": "1011",
         "data": "",
-        "name": "Гистерезис выхода 2"
+        "name": "Гистерезис выхода 2",
+        "readOnly": false
     },
     {
         "address": "1020",
         "data": "",
-        "name": "Режим раб. сигн. вых. 1"
+        "name": "Режим раб. сигн. вых. 1",
+        "readOnly": false
     },
     {
         "address": "1021",
         "data": "",
-        "name": "Режим раб. сигн. вых. 2"
+        "name": "Режим раб. сигн. вых. 2",
+        "readOnly": false
     },
     {
         "address": "1023",
         "data": "",
-        "name": "Метод упр. вых. 2"
+        "name": "Метод упр. вых. 2",
+        "readOnly": false
     },
     {
         "address": "102A bit5",
         "data": "",
-        "name": "Выход 2"
+        "name": "Выход 2",
+        "readOnly": true
     },
     {
         "address": "102A bit6",
         "data": "",
-        "name": "Выход 1"
+        "name": "Выход 1",
+        "readOnly": true
     },
     {
         "address": "1071",
         "data": "",
-        "name": "Адрес Modbus"
+        "name": "Адрес Modbus",
+        "readOnly": false
     },
     {
         "address": "1072",
         "data": "",
-        "name": "Формат данных"
+        "name": "Формат данных",
+        "readOnly": false
     },
     {
         "address": "1073",
         "data": "",
-        "name": "Скорость обмена"
+        "name": "Скорость обмена",
+        "readOnly": false
     },
     {
         "address": "1074",
         "data": "",
-        "name": "Длина пакета данных"
+        "name": "Длина пакета данных",
+        "readOnly": false
     },
     {
         "address": "1075",
         "data": "",
-        "name": "Чётность"
+        "name": "Чётность",
+        "readOnly": false
     },
     {
         "address": "1076",
         "data": "",
-        "name": "Стоповые биты"
+        "name": "Стоповые биты",
+        "readOnly": false
     }
 ]
